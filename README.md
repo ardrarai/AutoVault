@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# AutoVault
+
+**AutoVault** is a full-stack industrial Product Data Management (PDM) platform built to manage versioned CAD drawings, nested Bill of Materials (BOM) assemblies, and vendor-part relationships with enterprise-grade access control and audit logging.
+
+**Live Application:** [auto-vault-eosin.vercel.app](https://auto-vault-eosin.vercel.app/)
+
+---
+
+## Overview
+
+Manufacturing and engineering teams often struggle with scattered CAD revisions, flat spreadsheets for multi-level assemblies, and untracked part modifications. AutoVault centralizes engineering data into a single relational system with strict revision control, visual document inspection, and automated compliance tracking.
+
+## Core Features
+
+- **Versioned CAD & Document Vault:** Upload, store, and manage iterative revisions of engineering drawings and PDFs via Supabase Storage, complete with an integrated in-browser PDF viewer.
+- **Nested BOM Assembly Management:** Model parent-child part hierarchies and multi-level assemblies to track component quantities and dependencies across products.
+- **Vendor & Part Tracking:** Maintain a centralized catalog of internal parts and external vendor components, linked directly to active assemblies.
+- **Role-Based Access Control (RBAC):** Granular permission enforcement separating engineering, review, and administrative workflows.
+- **Automated Audit Logging:** Database-level triggers record creation, modification, and deletion events across critical tables for complete traceability.
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Next.js (App Router), React |
+| **Language** | TypeScript |
+| **Styling** | Tailwind CSS, PostCSS |
+| **Database & Auth** | PostgreSQL, Supabase (Auth, Row-Level Security, Triggers) |
+| **Storage & Rendering** | Supabase Storage, PDF.js / Custom PDF Worker |
+| **Deployment** | Vercel |
+
+## Project Structure
+
+```text
+AutoVault/
+├── public/                 # Static assets and PDF worker files
+├── src/                    # Application source code (App Router pages, components, lib)
+├── next.config.ts          # Next.js configuration
+├── pdf.d.ts                # TypeScript declarations for PDF rendering
+├── pdf-worker.d.ts         # TypeScript declarations for PDF background worker
+├── package.json            # Dependencies and scripts
+└── tsconfig.json           # TypeScript compiler configuration
+
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+* Node.js 18+ and npm
+* A Supabase project (PostgreSQL database, Auth, and Storage bucket configured)
+
+### Local Installation
+
+1. **Clone the repository:**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone [https://github.com/ardrarai/AutoVault.git](https://github.com/ardrarai/AutoVault.git)
+cd AutoVault
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. **Install dependencies:**
+```bash
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+3. **Configure environment variables:**
+Create a `.env.local` file in the root directory and add your Supabase project credentials:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+4. **Run the development server:**
+```bash
+npm run dev
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.

@@ -1,3 +1,0 @@
-changes : 
-  added status column - profiles
-  
