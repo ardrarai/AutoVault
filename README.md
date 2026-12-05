@@ -40,47 +40,30 @@ AutoVault/
 ├── pdf-worker.d.ts         # TypeScript declarations for PDF background worker
 ├── package.json            # Dependencies and scripts
 └── tsconfig.json           # TypeScript compiler configuration
+Getting Started
+Prerequisites
+Node.js 18+ and npm
 
-```
+A Supabase project (PostgreSQL database, Auth, and Storage bucket configured)
 
-## Getting Started
+Local Installation
+Clone the repository:
 
-### Prerequisites
-
-* Node.js 18+ and npm
-* A Supabase project (PostgreSQL database, Auth, and Storage bucket configured)
-
-### Local Installation
-
-1. **Clone the repository:**
-```bash
+Bash
 git clone [https://github.com/ardrarai/AutoVault.git](https://github.com/ardrarai/AutoVault.git)
 cd AutoVault
+Install dependencies:
 
-```
-
-
-2. **Install dependencies:**
-```bash
+Bash
 npm install
+Configure environment variables:
+Create a .env.local file in the root directory and add your Supabase project credentials:
 
-```
-
-
-3. **Configure environment variables:**
-Create a `.env.local` file in the root directory and add your Supabase project credentials:
-```env
+Code snippet
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+Run the development server:
 
-```
-
-
-4. **Run the development server:**
-```bash
+Bash
 npm run dev
-
-```
-
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000 in your browser.
